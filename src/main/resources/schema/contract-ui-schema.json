@@ -1,0 +1,62 @@
+{
+  "customer": {
+    "ui:order": [
+      "customerType",
+      "name",
+      "surname",
+      "jmbg",
+      "mbr",
+      "companyName",
+      "email",
+      "phoneNumber",
+      "address"
+    ],
+    "customerType": {
+      "ui:widget": "radio"
+    },
+    "name": {
+      "ui:placeholder": "Enter name",
+      "ui:autofocus": true
+    },
+    "surname": {
+      "ui:placeholder": "Enter surname"
+    },
+    "jmbg": {
+      "ui:placeholder": "Personal ID"
+    },
+    "mbr": {
+      "ui:placeholder": "Company registration number"
+    },
+    "companyName": {
+      "ui:placeholder": "Company name"
+    },
+    "email": {
+      "ui:widget": "email",
+      "ui:placeholder": "example@example.com"
+    },
+    "phoneNumber": {
+      "ui:placeholder": "+381 xxxxxxx"
+    },
+    "address": {
+      "ui:placeholder": "e.g., Jove Ilica 154"
+    }
+  },
+  "contract": {
+    "ui:order": ["tariffPackageId", "startDate", "endDate"],
+    "tariffPackageId": {
+      "ui:widget": "select"
+    },
+    "startDate": {
+      "ui:widget": "date",
+      "format": "DMY"
+    },
+    "endDate": {
+      "ui:widget": "date",
+      "format": "DMY"
+    }
+  },
+  "ui:submitButtonOptions": {
+    "norender": false,
+    "submitText": "Create Contract"
+  }
+}

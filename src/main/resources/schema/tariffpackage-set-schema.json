@@ -1,0 +1,40 @@
+{
+  "title": "Available Tariff Packages",
+  "type": "object",
+  "properties": {
+    "tariffPackages": {
+      "type": "array",
+      "title": "Tariff Packages",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name",
+            "readOnly": true
+          },
+          "monthlyFee": {
+            "type": "number",
+            "title": "Monthly Fee (RSD)",
+            "readOnly": true
+          },
+          "dataInGB": {
+            "type": "integer",
+            "title": "Data (GB)",
+            "readOnly": true
+          },
+          "callMinutes": {
+            "type": "integer",
+            "title": "Call Minutes",
+            "readOnly": true
+          },
+          "smsCount": {
+            "type": "integer",
+            "title": "SMS Count",
+            "readOnly": true
+          }
+        }
+      }
+    }
+  }
+}

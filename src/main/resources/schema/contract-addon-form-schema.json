@@ -1,0 +1,20 @@
+{
+    "title": "Assign Add-On to Contract",
+    "type": "object",
+    "properties": {
+        "contractId": {
+            "type": "integer",
+            "title": "Contract"
+        },
+        "addOnId": {
+            "type": "integer",
+            "title": "Add-On"
+        },
+        "activationDate": {
+            "type": "string",
+            "format": "date",
+            "title": "Activation Date"
+        }
+    },
+    "required": ["contractId", "addOnId", "activationDate"]
+}

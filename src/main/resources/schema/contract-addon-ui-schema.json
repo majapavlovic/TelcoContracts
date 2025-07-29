@@ -1,0 +1,13 @@
+{
+  "contractId": {
+    "ui:widget": "select",
+    "ui:placeholder": "Select a contract"
+  },
+  "addOnId": {
+    "ui:widget": "select",
+    "ui:placeholder": "Select an add-on"
+  },
+  "activationDate": {
+    "ui:widget": "alt-date"
+  }
+}
