@@ -18,6 +18,8 @@ public record ContractDto(
         Long tariffPackageId,
         LocalDate startDate,
         LocalDate endDate,
-        ContractStatus status, List<ContractAddOnDto> addOns) {
+        ContractStatus status, 
+        List<Long> addOns
+        ) {
 
 }

@@ -1,91 +1,112 @@
 {
-  "title": "Create Contract",
-  "type": "object",
-  "properties": {
-    "customer": {
-      "type": "object",
-      "title": "Customer Information",
-      "properties": {
-        "customerType": {
-          "type": "string",
-          "enum": ["INDIVIDUAL", "BUSINESS"],
-          "title": "Customer Type"
-        },
-        "email": {
-          "type": "string",
-          "format": "email",
-          "title": "Email"
-        },
-        "phoneNumber": {
-          "type": "string",
-          "title": "Phone Number"
-        },
-        "address": {
-          "type": "string",
-          "title": "Address"
-        }
-      },
-      "required": ["customerType", "email"],
-      "allOf": [
-        {
-          "if": {
+    "title": "Create Contract",
+    "type": "object",
+    "properties": {
+        "customer": {
+            "type": "object",
+            "title": "Customer Information",
             "properties": {
-              "customerType": { "const": "INDIVIDUAL" }
-            }
-          },
-          "then": {
-            "properties": {
-              "jmbg": {
-                "type": "string",
-                "title": "JMBG"
-              },
-              "name": {
-                "type": "string",
-                "title": "Name"
-              },
-              "surname": {
-                "type": "string",
-                "title": "Surname"
-              }
+                "customerType": {
+                    "type": "string",
+                    "enum": ["INDIVIDUAL", "BUSINESS"],
+                    "title": "Customer Type"
+                },
+                "address": {
+                    "type": "string",
+                    "title": "Address"
+                },
+                "contact": {
+                    "type": "object",
+                    "title": "Contact Information",
+                    "properties": {
+                        "email": {
+                            "type": "string",
+                            "format": "email",
+                            "title": "Email"
+                        },
+                        "phoneNumber": {
+                            "type": "string",
+                            "title": "Phone Number"
+                        },
+                        "landlineNumber": {
+                            "type": "string",
+                            "title": "Landline Number"
+                        }
+                    },
+                    "required": []
+                }
             },
-            "required": ["jmbg", "name", "surname"]
-          },
-          "else": {
+            "required": ["customerType"],
+            "allOf": [
+                {
+                    "if": {
+                        "properties": {
+                            "customerType": {
+                                "const": "INDIVIDUAL"
+                            }
+                        }
+                    },
+                    "then": {
+                        "properties": {
+                            "jmbg": {
+                                "type": "string",
+                                "title": "JMBG"
+                            },
+                            "name": {
+                                "type": "string",
+                                "title": "Name"
+                            },
+                            "surname": {
+                                "type": "string",
+                                "title": "Surname"
+                            }
+                        },
+                        "required": ["jmbg", "name", "surname"]
+                    },
+                    "else": {
+                        "properties": {
+                            "mbr": {
+                                "type": "string",
+                                "title": "MBR"
+                            },
+                            "companyName": {
+                                "type": "string",
+                                "title": "Company name"
+                            }
+                        },
+                        "required": ["mbr", "companyName"]
+                    }
+                }
+            ]
+        },
+        "contract": {
+            "type": "object",
+            "title": "Contract details",
             "properties": {
-              "mbr": {
-                "type": "string",
-                "title": "MBR"
-              },
-              "companyName": {
-                "type": "string",
-                "title": "Company name"
-              }
+                "tariffPackageId": {
+                    "type": "integer",
+                    "title": "Tariff Package"
+                },
+                "startDate": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "Start Date"
+                },
+                "endDate": {
+                    "type": "string",
+                    "format": "date",
+                    "title": "End Date"
+                },
+                "addOns": {
+                    "type": "array",
+                    "title": "Add Ons",
+                    "items": {
+                        "type": "integer"
+                    },
+                    "uniqueItems": true
+                }
             },
-            "required": ["mbr", "companyName"]
-          }
+            "required": ["tariffPackageId", "startDate"]
         }
-      ]
-    },
-    "contract": {
-      "type": "object",
-      "title": "Tariff Package",
-      "properties": {
-        "tariffPackageId": {
-          "type": "integer",
-          "title": "Tariff Package"
-        },
-        "startDate": {
-          "type": "string",
-          "format": "date",
-          "title": "Start Date"
-        },
-        "endDate": {
-          "type": "string",
-          "format": "date",
-          "title": "End Date"
-        }
-      },
-      "required": ["tariffPackageId", "startDate"]
     }
-  }
 }

@@ -1,7 +1,12 @@
-
-            {
-  "selectedTariffPackageId": {
-    "ui:widget": "radio"
-  }
+{
+  "tariffPackages": {
+    "ui:field": "CatalogTable",
+    "ui:options": {
+      "addable": false,
+      "orderable": false,
+      "removable": false,
+      "actions": { "edit": true, "delete": true } 
+    }
+  },
+  "ui:submitButtonOptions": { "norender": true }
 }
-

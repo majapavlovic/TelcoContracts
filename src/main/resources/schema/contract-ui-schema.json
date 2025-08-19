@@ -1,62 +1,70 @@
 {
-  "customer": {
-    "ui:order": [
-      "customerType",
-      "name",
-      "surname",
-      "jmbg",
-      "mbr",
-      "companyName",
-      "email",
-      "phoneNumber",
-      "address"
-    ],
-    "customerType": {
-      "ui:widget": "radio"
+    "customer": {
+        "ui:order": [
+            "customerType",
+            "name",
+            "surname",
+            "jmbg",
+            "mbr",
+            "companyName",
+            "address",
+            "contact"
+        ],
+        "customerType": {
+            "ui:widget": "radio"
+        },
+        "name": {
+            "ui:placeholder": "Enter name",
+            "ui:autofocus": true
+        },
+        "surname": {
+            "ui:placeholder": "Enter surname"
+        },
+        "jmbg": {
+            "ui:placeholder": "Personal ID"
+        },
+        "mbr": {
+            "ui:placeholder": "Company registration number"
+        },
+        "companyName": {
+            "ui:placeholder": "Company name"
+        },
+        "address": {
+            "ui:placeholder": "e.g., Jove Ilica 154"
+        },
+        "contact": {
+            "ui:order": ["email", "phoneNumber", "landlineNumber"],
+            "email": {
+                "ui:widget": "email",
+                "ui:placeholder": "example@example.com"
+            },
+            "phoneNumber": {
+                "ui:placeholder": "+381 6x xxx xxxx"
+            },
+            "landlineNumber": {
+                "ui:placeholder": "+381 1x xxx xxxx"
+            }
+        }
     },
-    "name": {
-      "ui:placeholder": "Enter name",
-      "ui:autofocus": true
+    "contract": {
+        "ui:order": ["tariffPackageId", "startDate", "endDate", "addOns"],
+        "tariffPackageId": {
+            "ui:widget": "select"
+        },
+        "startDate": {
+            "ui:widget": "date",
+            "format": "DMY"
+        },
+        "endDate": {
+            "ui:widget": "date",
+            "format": "DMY"
+        }, 
+        "addOns": {
+            "ui:widget": "checkboxes"
+        }
     },
-    "surname": {
-      "ui:placeholder": "Enter surname"
-    },
-    "jmbg": {
-      "ui:placeholder": "Personal ID"
-    },
-    "mbr": {
-      "ui:placeholder": "Company registration number"
-    },
-    "companyName": {
-      "ui:placeholder": "Company name"
-    },
-    "email": {
-      "ui:widget": "email",
-      "ui:placeholder": "example@example.com"
-    },
-    "phoneNumber": {
-      "ui:placeholder": "+381 xxxxxxx"
-    },
-    "address": {
-      "ui:placeholder": "e.g., Jove Ilica 154"
+    "ui:submitButtonOptions": {
+        "norender": false,
+        "submitText": "Create Contract"
     }
-  },
-  "contract": {
-    "ui:order": ["tariffPackageId", "startDate", "endDate"],
-    "tariffPackageId": {
-      "ui:widget": "select"
-    },
-    "startDate": {
-      "ui:widget": "date",
-      "format": "DMY"
-    },
-    "endDate": {
-      "ui:widget": "date",
-      "format": "DMY"
-    }
-  },
-  "ui:submitButtonOptions": {
-    "norender": false,
-    "submitText": "Create Contract"
-  }
 }

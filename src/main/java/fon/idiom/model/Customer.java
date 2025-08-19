@@ -21,19 +21,28 @@ import lombok.NoArgsConstructor;
 @Builder
 @NoArgsConstructor
 @AllArgsConstructor
-@Entity(name="customer")
+@Entity(name = "customer")
 public class Customer {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long customerId;
-    String jmbg; //samo za fizicka lica
-    String mbr; //samo za pravna lica
-    String name;
-    String surname;
-    String companyName;
+    CustomerType customerType;
+
     String email;
     String phoneNumber;
-    String address;  
-    CustomerType customerType;
+    String landlineNumber;
+    
+    String address;
+
+    //samo za fizicka lica
+    String jmbg;
+    String name;
+    String surname;
+
+    //samo za pravna lica
+    String mbr;
+    String companyName;
+    
 
 }

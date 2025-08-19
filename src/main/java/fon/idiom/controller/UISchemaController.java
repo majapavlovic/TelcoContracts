@@ -14,6 +14,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
@@ -34,8 +35,11 @@ public class UISchemaController {
     }
 
     @GetMapping("/ui-schema")
-    public ResponseEntity<Map<String, Object>> getContractFormUISchema() throws IOException {
-        return ResponseEntity.ok(service.getContractFormUISchema());
+    public ResponseEntity<Map<String, Object>> getContractFormUISchema(
+            @RequestParam(name = "type", required = false, defaultValue = "default") String type
+    ) throws IOException {
+        System.out.println("TYYYYPEEEE :::::::::::::::::: "+type);
+        return ResponseEntity.ok(service.getContractFormUISchema(type));
     }
 
     @GetMapping("/addon-json-schema")
@@ -47,8 +51,8 @@ public class UISchemaController {
     public ResponseEntity<Map<String, Object>> getAddOnUISchema() throws IOException {
         return ResponseEntity.ok(service.getAddOnUISchema());
     }
-    
-     @GetMapping("/tariffpackage-json-schema")
+
+    @GetMapping("/tariffpackage-json-schema")
     public ResponseEntity<Map<String, Object>> getTariffPackageSetSchema() throws IOException {
         return ResponseEntity.ok(service.getTariffPackageSetSchema());
     }
@@ -57,5 +61,4 @@ public class UISchemaController {
     public ResponseEntity<Map<String, Object>> getTariffPackageUISchema() throws IOException {
         return ResponseEntity.ok(service.getTariffPackageUISchema());
     }
-
 }

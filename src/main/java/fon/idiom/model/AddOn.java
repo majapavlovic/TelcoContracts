@@ -4,13 +4,13 @@
  */
 package fon.idiom.model;
 
+import jakarta.persistence.CascadeType;
 import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
 import jakarta.persistence.JoinColumn;
 import jakarta.persistence.ManyToOne;
-import java.time.LocalDate;
 import lombok.AllArgsConstructor;
 import lombok.Builder;
 import lombok.Data;
@@ -31,7 +31,9 @@ public class AddOn {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     Long id;
     String name;
-    String description;
     Double additionalFee;
+    String description;
+    Double amount;
+    ProvisionUnit unit;
 
 }

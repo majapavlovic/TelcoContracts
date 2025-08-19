@@ -5,6 +5,7 @@
 package fon.idiom.controller;
 
 import fon.idiom.dto.AddOnDto;
+import fon.idiom.dto.TariffPackageDto;
 import fon.idiom.serviceImpl.AddOnServiceImpl;
 import java.util.List;
 import lombok.RequiredArgsConstructor;
@@ -54,5 +55,11 @@ public class AddOnController {
     @GetMapping
     public ResponseEntity<List<AddOnDto>> getAll() {
         return ResponseEntity.ok(service.getAll());
+    }
+    
+    @PostMapping("/bulk")
+    public ResponseEntity<List<AddOnDto>> saveBulk(@RequestBody List<AddOnDto> dtos) {
+        List<AddOnDto> saved = service.saveAll(dtos);
+        return ResponseEntity.ok(saved);
     }
 }

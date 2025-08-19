@@ -20,7 +20,7 @@ import org.springframework.stereotype.Service;
  * @author User
  */
 @Service
-public class TariffPackageServiceImpl implements TelcoService<TariffPackageDto, Long>{
+public class TariffPackageServiceImpl implements TelcoService<TariffPackageDto, Long> {
 
     @Autowired
     private TariffPackageRepository tariffPackageRepository;
@@ -69,8 +69,8 @@ public class TariffPackageServiceImpl implements TelcoService<TariffPackageDto, 
                 .map(mapper::toDto)
                 .collect(Collectors.toList());
     }
-    
-     public List<TariffPackageDto> saveAll(List<TariffPackageDto> dtos) {
+
+    public List<TariffPackageDto> saveAll(List<TariffPackageDto> dtos) {
         List<TariffPackage> entities = mapper.toEntityList(dtos);
         List<TariffPackage> saved = tariffPackageRepository.saveAll(entities);
         return mapper.toDtoList(saved);

@@ -44,7 +44,6 @@ public class ContractAddOnServiceImpl implements TelcoService<ContractAddOnDto, 
         ContractAddOn existing = repository.findById(dto.id())
                 .orElseThrow(() -> new Exception("ContractAddOn not found"));
 
-        existing.setActivationDate(dto.activationDate());
         return mapper.toDto(repository.save(existing));
     }
 

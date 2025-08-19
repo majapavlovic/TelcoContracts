@@ -35,5 +35,9 @@ public class ContractAddOn {
     @ManyToOne(optional = false)
     private AddOn addOn;
 
-    private LocalDate activationDate;
+    public ContractAddOn(Contract contract, AddOn addOn) {
+        this.contract = contract;
+        this.addOn = addOn;
+    }
+
 }

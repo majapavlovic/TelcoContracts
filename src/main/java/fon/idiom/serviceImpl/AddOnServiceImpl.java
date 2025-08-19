@@ -66,4 +66,10 @@ public class AddOnServiceImpl implements TelcoService<AddOnDto, Long> {
                 .map(mapper::toDto)
                 .collect(Collectors.toList());
     }
+    
+     public List<AddOnDto> saveAll(List<AddOnDto> dtos) {
+        List<AddOn> entities = mapper.toEntityList(dtos);
+        List<AddOn> saved = addOnRepository.saveAll(entities);
+        return mapper.toDtoList(saved);
+    }
 }

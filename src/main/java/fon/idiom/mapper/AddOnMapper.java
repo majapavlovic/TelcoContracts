@@ -6,6 +6,7 @@ package fon.idiom.mapper;
 
 import fon.idiom.dto.AddOnDto;
 import fon.idiom.model.AddOn;
+import java.util.List;
 import org.mapstruct.Mapper;
 
 /**
@@ -14,6 +15,12 @@ import org.mapstruct.Mapper;
  */
 @Mapper(componentModel = "spring")
 public interface AddOnMapper {
+
     AddOnDto toDto(AddOn entity);
+
     AddOn toEntity(AddOnDto dto);
+
+    List<AddOn> toEntityList(List<AddOnDto> dtos);
+
+    List<AddOnDto> toDtoList(List<AddOn> entities);
 }

@@ -1,0 +1,39 @@
+
+{
+  "customer": {
+    "ui:order": [
+      "customerType",
+      "name",
+      "surname",
+      "jmbg",
+      "mbr",
+      "companyName",
+      "address",
+      "contact"
+    ],
+    "customerType": {
+      "ui:widget": "radio"
+    }
+  },
+  "contract": {
+    "ui:order": [
+      "startDate",
+      "endDate"
+    ],
+    "startDate": {
+      "ui:widget": "date"
+    },
+    "endDate": {
+      "ui:widget": "date"
+    }
+  },
+  "tariffPackageId": {
+    "ui:widget": "select"
+  },
+  "addOns": {
+    "ui:widget": "checkboxes"
+  },
+  "ui:submitButtonOptions": {
+    "submitText": "Submit Contract"
+  }
+}

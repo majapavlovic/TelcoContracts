@@ -46,34 +46,47 @@ public class UISchemaService {
             });
 
             List<TariffPackage> packages = tpRepository.findAll();
-            List oneOfList = packages.stream().map(tp -> Map.of(
+            List oneOfPackages = packages.stream()
+                    .map(tp -> Map.of(
                     "const", tp.getId(),
                     "title", String.format("%s (%dGB, %dmin, %d SMS, %.2f RSD)",
                             tp.getName(), tp.getDataInGB(), tp.getCallMinutes(), tp.getSmsCount(), tp.getMonthlyFee())
-            )).toList();
+            ))
+                    .toList();
 
             Map<String, Object> tariffField = Map.of(
                     "type", "integer",
                     "title", "Tariff Package",
-                    "oneOf", oneOfList
+                    "oneOf", oneOfPackages
             );
 
-//            List<String> statuses = Arrays.stream(ContractStatus.values())
-//                    .map(Enum::name)
-//                    .toList();
+            List<AddOn> addOns = addOnRepository.findAll();
+            List oneOfAddOns = addOns.stream()
+                    .map(addOn -> Map.of(
+                    "const", addOn.getId(),
+                    "title", String.format("%s (%.2f RSD) - %s",
+                            addOn.getName(),
+                            addOn.getAdditionalFee(),
+                            addOn.getDescription())
+            ))
+                    .toList();
 
-//            Map<String, Object> statusField = Map.of(
-//                    "type", "string",
-//                    "title", "Contract Status",
-//                    "enum", statuses
-//            );
+            Map<String, Object> addOnField = Map.of(
+                    "type", "array",
+                    "title", "Add-Ons",
+                    "uniqueItems", true,
+                    "items", Map.of(
+                            "type", "integer",
+                            "oneOf", oneOfAddOns
+                    )
+            );
 
             Map<String, Object> properties = (Map<String, Object>) schema.get("properties");
             Map<String, Object> contract = (Map<String, Object>) properties.get("contract");
             Map<String, Object> contractProps = (Map<String, Object>) contract.get("properties");
 
             contractProps.put("tariffPackageId", tariffField);
-//            contractProps.put("status", statusField);
+            contractProps.put("addOns", addOnField);
 
             return schema;
 
@@ -82,8 +95,16 @@ public class UISchemaService {
         }
     }
 
-    public Map<String, Object> getContractFormUISchema() {
-        try (InputStream inputStream = getClass().getResourceAsStream("/schema/contract-ui-schema.json")) {
+    public Map<String, Object> getContractFormUISchema(String type) {
+        String resource;
+        if (type.equals("tabs")) {
+            resource = "/schema/contract-form-tabs-ui-schema.json";
+
+        } else {
+            resource = "/schema/contract-ui-schema.json";
+
+        }
+        try (InputStream inputStream = getClass().getResourceAsStream(resource)) {
 
             ObjectMapper mapper = new ObjectMapper();
             Map<String, Object> schema = mapper.readValue(inputStream, new TypeReference<>() {
@@ -112,8 +133,8 @@ public class UISchemaService {
             List<Contract> contracts = contractRepository.findAll();
             List contractOptions = contracts.stream().map(contract -> Map.of(
                     "const", contract.getId(),
-                    "title", "Contract #" + contract.getId() 
-//                            + " - " + contract.getStatus()
+                    "title", "Contract #" + contract.getId()
+            //                            + " - " + contract.getStatus()
             )).toList();
 
             Map<String, Object> props = (Map<String, Object>) schema.get("properties");
@@ -168,7 +189,7 @@ public class UISchemaService {
                         return item;
                     })
                     .toList();
-            
+
 //            
 //            List oneOfList = packages.stream()
 //                .map(tp -> Map.of(
@@ -178,8 +199,6 @@ public class UISchemaService {
 //                        tp.getSmsCount(), tp.getMonthlyFee())
 //                ))
 //                .toList();
-
-
             Map<String, Object> properties = (Map<String, Object>) schema.get("properties");
             Map<String, Object> tariffPackages = new HashMap<>();
             tariffPackages.put("type", "array");
@@ -213,6 +232,4 @@ public class UISchemaService {
             throw new RuntimeException("Failed to load ui schema", e);
         }
     }
-    
-
 }

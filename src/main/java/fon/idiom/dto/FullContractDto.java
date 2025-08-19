@@ -18,6 +18,5 @@ public record FullContractDto(Long id,
         ContractStatus status,
         CustomerDto customer,
         TariffPackageDto tariffPackage,
-        List<FullContractAddOnDto> addOns) {
-
+        List<AddOnDto> addOns) {
 }

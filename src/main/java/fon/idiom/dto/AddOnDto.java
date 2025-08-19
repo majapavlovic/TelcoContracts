@@ -4,6 +4,8 @@
  */
 package fon.idiom.dto;
 
+import fon.idiom.model.ProvisionUnit;
+
 /**
  *
  * @author User
@@ -11,7 +13,9 @@ package fon.idiom.dto;
 public record AddOnDto(
         Long id,
         String name,
+        Double additionalFee,
         String description,
-        Double additionalFee) {
+        Double amount,
+        ProvisionUnit unit) {
 
 }
